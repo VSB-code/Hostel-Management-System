@@ -34,6 +34,7 @@ CREATE TABLE Rooms (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     
     UNIQUE KEY unique_room_per_hostel (hostel_id, room_number),
+    INDEX idx_rooms_available (status, hostel_id, room_number),
     FOREIGN KEY (hostel_id) REFERENCES Hostels(hostel_id) ON DELETE CASCADE
 );
 
@@ -92,10 +93,15 @@ CREATE TABLE Allocations (
     allocated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     vacated_at TIMESTAMP NULL,
     status ENUM('ACTIVE', 'VACATED') DEFAULT 'ACTIVE',
+    active_student_id INT GENERATED ALWAYS AS
+        (CASE WHEN status = 'ACTIVE' THEN student_id ELSE NULL END) STORED,
     
     FOREIGN KEY (student_id) REFERENCES Users(id) ON DELETE CASCADE,
     FOREIGN KEY (room_id) REFERENCES Rooms(room_id) ON DELETE CASCADE,
     
     INDEX idx_student_status (student_id, status),
-    INDEX idx_room_status (room_id, status)
+    INDEX idx_student_latest (student_id, allocation_id DESC),
+    INDEX idx_room_status (room_id, status),
+    INDEX idx_active_allocations_dashboard (status, allocated_at DESC),
+    UNIQUE KEY unique_active_allocation_per_student (active_student_id)
 );

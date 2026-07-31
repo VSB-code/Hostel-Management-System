@@ -95,16 +95,21 @@ def vacate_room(allocation_id):
     cursor = conn.cursor(dictionary=True)
     try:
         conn.start_transaction()
-        cursor.execute("SELECT room_id FROM Allocations WHERE allocation_id = %s AND status = 'ACTIVE'", (allocation_id,))
+        cursor.execute("""
+            SELECT room_id FROM Allocations
+            WHERE allocation_id = %s AND status = 'ACTIVE'
+            FOR UPDATE
+        """, (allocation_id,))
         alloc = cursor.fetchone()
         if not alloc:
+            conn.rollback()
             flash('Allocation not found or already vacated', 'error')
             return redirect(url_for('admin.admin_dashboard'))
         room_id = alloc['room_id']
         
         cursor.execute("""
             UPDATE Allocations SET status = 'VACATED', vacated_at = CURRENT_TIMESTAMP
-            WHERE allocation_id = %s
+            WHERE allocation_id = %s AND status = 'ACTIVE'
         """, (allocation_id,))
         cursor.execute("""
             UPDATE Rooms

@@ -11,5 +11,8 @@ class Config:
     DB_USER = os.getenv('DB_USER', 'root')
     DB_PASSWORD = os.getenv('DB_PASSWORD', '')
     DB_NAME = os.getenv('DB_NAME', 'defaultdb') 
+    DB_POOL_NAME = os.getenv('DB_POOL_NAME', 'hostel_pool')
+    DB_POOL_SIZE = int(os.getenv('DB_POOL_SIZE', '5'))
+    DB_CONNECT_TIMEOUT = int(os.getenv('DB_CONNECT_TIMEOUT', '5'))
 
     DEBUG = os.getenv('DEBUG', 'False').lower() in ('true', '1', 't')

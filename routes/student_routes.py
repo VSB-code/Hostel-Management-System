@@ -72,7 +72,6 @@ def api_occupancy():
         cursor.close()
         conn.close()
 
-# ⚠️ AGAR TUM room_bp USE KARTE HO TOH ISE DELETE KARDO, NAHI TOH THEEK HAI
 @student_bp.route('/rooms')
 def rooms_page():
     conn = get_db_connection()

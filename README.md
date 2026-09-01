@@ -216,7 +216,7 @@ hostel-management/
 
 ## 👨‍💻 Author
 
-**Your Name**  
+**Virendra Singh Bhati**  
 - [GitHub](https://github.com/your-username)  
 - [LinkedIn](https://linkedin.com/in/your-profile)  
 - Project built as a semester/mini project for **NIT Durgapur** – demonstrates full‑stack engineering, database design, and scalable architecture.

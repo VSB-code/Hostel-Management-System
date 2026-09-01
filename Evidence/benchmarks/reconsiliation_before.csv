@@ -1,0 +1,5 @@
+Date,Hostel,Room_Number,Student_Roll,Student_Name,Status,Warden_Notes
+01-08-2025,Rajguru,101,24CS1001,Virendra Singh,Occupied,Paid
+01-08-2025,Rajguru,101,24CS1045,Aman Kumar,Occupied,ERROR: Double booked? Check with admin.
+01-08-2025,CS House,204,,Rahul Sharma,Pending,Missing roll number
+01-08-2025,Kalam House,305,24EC2099,Priya Singh,Vacant,Student shifted to White House

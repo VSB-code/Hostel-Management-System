@@ -12,7 +12,8 @@ class Config:
     DB_PASSWORD = os.getenv('DB_PASSWORD', '')
     DB_NAME = os.getenv('DB_NAME', 'defaultdb') 
     DB_POOL_NAME = os.getenv('DB_POOL_NAME', 'hostel_pool')
-    DB_POOL_SIZE = int(os.getenv('DB_POOL_SIZE', '5'))
-    DB_CONNECT_TIMEOUT = int(os.getenv('DB_CONNECT_TIMEOUT', '5'))
+    DB_POOL_SIZE = int(os.getenv('DB_POOL_SIZE', '32'))  # Number of connections to keep open (max limit in mysql.connector)
+    DB_CONNECT_TIMEOUT = int(os.getenv('DB_CONNECT_TIMEOUT', '30'))  # How long to wait for a connection
 
     DEBUG = os.getenv('DEBUG', 'False').lower() in ('true', '1', 't')
+

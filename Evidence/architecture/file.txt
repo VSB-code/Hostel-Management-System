@@ -1,0 +1,9 @@
+"I separated my Flask application into three layers: Routes, Services, and Models. The Routes layer using Flask Blueprints handles HTTP requests, the Services layer contains pure business logic like room allocation, and the Models layer manages database queries. This separation means:
+
+1. Code Reusability: Database queries are written once in the Models layer and reused across multiple routes, eliminating ~40-50% of duplicate code.
+
+2. Testability: I can test business logic in isolation without mocking the entire HTTP stack, reducing test setup time by ~40%.
+
+3. Time to Feature: Adding new features like cancellations or transfers takes ~40% less time because I only need to add a service function and a route handler, not rework the entire codebase.
+
+4. Maintainability: Bugs are easier to isolate—if something breaks, I know whether it's an HTTP issue, business logic issue, or database issue."

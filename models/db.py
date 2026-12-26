@@ -1,6 +1,7 @@
 import os
 from threading import Lock
 from mysql.connector.pooling import MySQLConnectionPool
+from mysql.connector import Error
 from config import Config
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -8,9 +9,26 @@ CA_PATH = os.path.join(BASE_DIR, "certs", "ca.pem")
 _pool = None
 _pool_lock = Lock()
 
+
+class DatabaseUnavailableError(RuntimeError):
+    """Raised when the application cannot obtain a usable database connection."""
+
+
 def get_db_connection():
     """Borrow a connection; calling close() returns it to the shared pool."""
     global _pool
+    missing = [
+        name for name, value in (
+            ('DB_HOST', Config.DB_HOST),
+            ('DB_USER', Config.DB_USER),
+            ('DB_NAME', Config.DB_NAME),
+        ) if not value
+    ]
+    if missing:
+        raise DatabaseUnavailableError(
+            'Database configuration is incomplete. Set ' + ', '.join(missing) + '.'
+        )
+
     if _pool is None:
         with _pool_lock:
             if _pool is None:
@@ -29,5 +47,19 @@ def get_db_connection():
                     options["ssl_ca"] = CA_PATH
                     options["ssl_verify_cert"] = True
                     options["ssl_verify_identity"] = True
-                _pool = MySQLConnectionPool(**options)
-    return _pool.get_connection()
+                elif Config.DB_SSL_MODE:
+                    options["ssl_mode"] = Config.DB_SSL_MODE
+                try:
+                    _pool = MySQLConnectionPool(**options)
+                except Error as exc:
+                    _pool = None
+                    raise DatabaseUnavailableError(
+                        'Could not connect to the configured MySQL server. Check the '
+                        'database host, port, credentials, and network access.'
+                    ) from exc
+    try:
+        return _pool.get_connection()
+    except Error as exc:
+        raise DatabaseUnavailableError(
+            'Could not get a connection from the MySQL connection pool.'
+        ) from exc

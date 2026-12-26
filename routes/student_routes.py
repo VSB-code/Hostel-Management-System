@@ -38,10 +38,11 @@ def status_page():
 @student_bp.route('/api/occupancy')
 def api_occupancy():
     from models.db import get_db_connection
-    from mysql.connector import Error
-    conn = get_db_connection()
-    cursor = conn.cursor(dictionary=True)
+    conn = None
+    cursor = None
     try:
+        conn = get_db_connection()
+        cursor = conn.cursor(dictionary=True)
         cursor.execute("""
             SELECT h.hostel_id, h.hostel_name,
                    COUNT(r.room_id) AS total_rooms,
@@ -66,17 +67,21 @@ def api_occupancy():
             normalized_stats.append(normalized_row)
 
         return jsonify({"success": True, "stats": normalized_stats})
-    except Error as e:
-        return jsonify({"success": False, "error": str(e)}), 500
+    except Exception as e:
+        return jsonify({"success": False, "error": "Database unavailable"}), 503
     finally:
-        cursor.close()
-        conn.close()
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
 
 @student_bp.route('/rooms')
 def rooms_page():
-    conn = get_db_connection()
-    cursor = conn.cursor(dictionary=True)
+    conn = None
+    cursor = None
     try:
+        conn = get_db_connection()
+        cursor = conn.cursor(dictionary=True)
         cursor.execute("SELECT * FROM Hostels ORDER BY hostel_name")
         hostels = cursor.fetchall()
 
@@ -98,8 +103,11 @@ def rooms_page():
 
         return render_template('rooms.html', hostels=hostels, grouped_rooms=grouped_rooms)
 
-    except Error as e:
-        return f"⚠️ Database error: {str(e)}", 500
+    except Exception:
+        flash('Database unavailable. Please try again later.', 'error')
+        return render_template('rooms.html', hostels=[], grouped_rooms={}), 503
     finally:
-        cursor.close()
-        conn.close()
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()

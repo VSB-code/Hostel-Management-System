@@ -67,12 +67,12 @@ DROP PROCEDURE IF EXISTS seed_rooms;
 
 -- Default Admin User (password: admin123)
 INSERT INTO Users (username, email, password_hash, role, is_active) VALUES
-('admin', 'admin@nitdgp.ac.in', 'pbkdf2:sha256:600000$HrLX9zGq2Fk3k1mL$f48c5e8b9d7f5c6e3a2b1d4e6f8g0h2j4k6l8m0n2p4q6r8s0t2u4v6w8x0y2z', 'admin', TRUE);
+('admin', 'admin@nitdgp.ac.in', 'pbkdf2:sha256:600000$a4e8ff6cf9b85246$36c4e730f06f9737cfc9d953b478a3309c5f78ca075659026a8d11d5d9ac4222', 'admin', TRUE);
 
 -- Demo Student Users (password: student123)
 INSERT INTO Users (username, email, password_hash, role, is_active) VALUES
-('24CS1001', 'virendra@nitdgp.ac.in', 'pbkdf2:sha256:600000$HrLX9zGq2Fk3k1mL$f48c5e8b9d7f5c6e3a2b1d4e6f8g0h2j4k6l8m0n2p4q6r8s0t2u4v6w8x0y2z', 'student', TRUE),
-('24CS1002', 'priya@nitdgp.ac.in', 'pbkdf2:sha256:600000$HrLX9zGq2Fk3k1mL$f48c5e8b9d7f5c6e3a2b1d4e6f8g0h2j4k6l8m0n2p4q6r8s0t2u4v6w8x0y2z', 'student', TRUE);
+('24CS1001', 'virendra@nitdgp.ac.in', 'pbkdf2:sha256:600000$a4e8ff6cf9b85246$88c6fafbdcb19a241e04776c93b14abffc6c1be2eebbdc549806dc4f832b533c', 'student', TRUE),
+('24CS1002', 'priya@nitdgp.ac.in', 'pbkdf2:sha256:600000$a4e8ff6cf9b85246$88c6fafbdcb19a241e04776c93b14abffc6c1be2eebbdc549806dc4f832b533c', 'student', TRUE);
 
 -- ============================================================
 -- 4. Insert Admin Profile (Links to Users.id)

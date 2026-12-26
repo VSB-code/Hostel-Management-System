@@ -170,6 +170,7 @@ hostel-management/
    - `DB_HOST` — the database's public hostname, not `localhost`.
    - `DB_PORT` — the provider's MySQL port (usually `3306`).
    - `DB_USER`, `DB_PASSWORD`, and `DB_NAME` — the database credentials and database name.
+   - Render's `MYSQL_ADDON_HOST`, `MYSQL_ADDON_PORT`, `MYSQL_ADDON_USER`, `MYSQL_ADDON_PASSWORD`, and `MYSQL_ADDON_DB` values are also read automatically.
    - `SECRET_KEY` — a long, random secret.
    - Leave `DEBUG` unset or set it to `False` in production.
 4. Run `database/schema.sql` and `database/seed.sql` against the cloud database so its tables and initial hostel data exist. If the provider requires TLS, use its CA certificate as `certs/ca.pem` or configure its recommended certificate settings.
